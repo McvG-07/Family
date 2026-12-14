@@ -85,33 +85,38 @@
 <script>
 /* ========= EDITA SOLO ESTA PARTE ========= */
 
-const TITULO = "Familia Apellido";
+const TITULO = "Familia Valdez Gamez";
 const SUBTITULO = "Nuestro rincón para guardar lo que más queremos.";
 const PIE = "Hecho con cariño para la familia.";
 
 const TITULO_CONTADOR = "Juntos desde";
-const INICIO = [1998, 6, 20]; // año, mes, día (por ejemplo, la boda de tus papás)
+const INICIO = [1995, 3, 23]; // año, mes, día (por ejemplo, la boda de tus papás)
 
 const MENSAJE = `Aquí vive lo que nos une:
-las risas de los domingos, las reuniones de Navidad
-y todos los días que todavía nos faltan por compartir.
+Las risas de los niños, las angustias compartidas, 
+pero sobre todo el amor que nos tenemos entre nostros.
 
 Gracias por ser mi familia.`;
 
 // Opcional: pega solo el ID de una canción de Spotify (lo que va después de /track/). Déjalo "" para ocultarlo.
-const CANCION = "";
+const CANCION = "https://open.spotify.com/intl-es/track/2qPSa6HXjzwa9sLhNGpA1T?si=26b84c2f751a4649";
 
 // Integrantes. "foto" es opcional (ej. "mama.jpg"); si la dejas vacía se usa la inicial.
 const FAMILIA = [
-  { nombre: "Mamá", rol: "El corazón de la casa", texto: "Escribe algo bonito sobre ella.", foto: "" },
-  { nombre: "Papá", rol: "El que arregla todo", texto: "Escribe algo bonito sobre él.", foto: "" },
-  { nombre: "Hermano/a", rol: "El/la bromista", texto: "Una breve descripción.", foto: "" },
-  { nombre: "Abuelita", rol: "Sabiduría y sazón", texto: "Una breve descripción.", foto: "" },
-  { nombre: "Abuelita", rol: "Sabiduría y sazón", texto: "Una breve descripción.", foto: "" },
-  { nombre: "Abuelita", rol: "Sabiduría y sazón", texto: "Una breve descripción.", foto: "" },
-  { nombre: "Abuelita", rol: "Sabiduría y sazón", texto: "Una breve descripción.", foto: "" },
-  { nombre: "Abuelita", rol: "Sabiduría y sazón", texto: "Una breve descripción.", foto: "" },
-  { nombre: "Abuelita", rol: "Sabiduría y sazón", texto: "Una breve descripción.", foto: "" }
+  { nombre: "Alma del Milagro", rol: "El corazón de la casa",
+   texto: "Nos mantiene unidos y cuidados a todos", foto: "" },
+  { nombre: "Martin Alonso", rol: "El que arregla todo",
+   texto: "Siempre nos ayudaa resolver problemas", foto: "" },
+  { nombre: "Leonardo Enrique", rol: "", texto: "", foto: "" },
+  { nombre: "Alma del Milagro 'Almita'", rol: "La lider", texto: "", foto: "" },
+  { nombre: "Sergio Omar", rol: "", texto: "Una breve descripción.", foto: "" },
+  { nombre: "Sarai Alejandra", rol: "La organizadora profesional", texto: "", foto: "" },
+  { nombre: "Leonardo 'leito'", rol: "EL nieto mayor",
+   texto: "Una experiencia nueva para todos, un simbolo de una nueva etapa, y de un nuevo tipo de amor en la familia", foto: "" },
+  { nombre: "Omar Alejandro", rol: "EL torbellino",
+   texto: "Siempre moviendose, queriendo jugar y demostrandonos su amor de la manera mas pura e inocente", foto: "" },
+  { nombre: "Sobrina", rol: "La mas esperada",
+   texto: "La tan esperada hija/nieta/sobrina, una princesa de esta familia que amamos incluso antes de que llegue", foto: "" }
 ];
 
 // Sube las fotos junto a este archivo y pon su nombre exacto (.jpg o .png, no .HEIC).
@@ -123,10 +128,17 @@ const RECUERDOS = [
 
 // Fechas que se repiten cada año: mes (1-12) y día.
 const FECHAS = [
-  { titulo: "Cumpleaños de Mamá", tipo: "Cumpleaños", mes: 3, dia: 15 },
-  { titulo: "Cumpleaños de Papá", tipo: "Cumpleaños", mes: 7, dia: 2 },
-  { titulo: "Aniversario de los papás", tipo: "Aniversario", mes: 6, dia: 20 },
-  { titulo: "Nochebuena", tipo: "Reunión", mes: 12, dia: 24 }
+  { titulo: "Cumpleaños de Leo", tipo: "Cumpleaños", mes: 7, dia: 15 },
+  { titulo: "Cumpleaños de Omarcito", tipo: "Cumpleaños", mes: 7, dia: 30 },
+  { titulo: "Cumpleaños de Sara", tipo: "Cumpleaños", mes: 9, dia: 11 },
+  { titulo: "Cumpleaños de Alma", tipo: "Cumpleaños", mes: 9, dia: 16 },
+  { titulo: "Cumpleaños de Leito", tipo: "Cumpleaños", mes: 10, dia: 2 },
+  { titulo: "Cumpleaños de Almita", tipo: "Cumpleaños", mes: 10, dia: 5 },
+  { titulo: "Cumpleaños de Omar", tipo: "Cumpleaños", mes: 10, dia: 11 },
+  { titulo: "Cumpleaños de Martin", tipo: "Cumpleaños", mes: 12, dia: 18 },
+  { titulo: "Aniversario de los papás", tipo: "Aniversario", mes: 3, dia: 23 },
+  { titulo: "Aniversario de los Valncia Valdez", tipo: "Aniversario", mes: 11, dia: 11 },
+  { titulo: "Aniversario de los Chavez Valdez", tipo: "Aniversario", mes: 3, dia: 20 }
 ];
 
 // Cada línea lleva coma al final, menos la última.
