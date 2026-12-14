@@ -151,8 +151,10 @@ function contar(){
   const [a, m, d] = INICIO;
   const hoy = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
   let totalMeses = (h.getFullYear() - a) * 12 + (h.getMonth() + 1 - m);
-  if (h.getDate() < d) totalMeses--;
-  const dias = (hoy - Date.UTC(a, m - 1 + totalMeses, d)) / 864e5;
+  // Si el mes no tiene el día de inicio (29, 30 o 31), cuenta su último día.
+  const ajustar = (anio, mes) => Math.min(d, new Date(Date.UTC(anio, mes + 1, 0)).getUTCDate());
+  if (h.getDate() < ajustar(h.getFullYear(), h.getMonth())) totalMeses--;
+  const dias = (hoy - Date.UTC(a, m - 1 + totalMeses, ajustar(a, m - 1 + totalMeses))) / 864e5;
   const total = (hoy - Date.UTC(a, m - 1, d)) / 864e5;
   $("anios").textContent = Math.floor(totalMeses / 12);
   $("meses").textContent = totalMeses % 12;
@@ -256,3 +258,4 @@ mostrar();
 </script>
 </body>
 </html>
+
