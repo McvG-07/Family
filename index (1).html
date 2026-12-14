@@ -71,8 +71,6 @@
   <a href="#familia">Quiénes somos</a>
   <a href="#recuerdos">Fotos y recuerdos</a>
   <a href="#fechas">Fechas especiales</a>
-  <a href="#recetas">Recetas de familia</a>
-  <a href="#tradiciones">Tradiciones y anécdotas</a>
   <a href="#videos">Videos</a>
 </nav>
 <section id="musica" hidden><h2>La canción de la familia</h2><iframe id="spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
@@ -81,8 +79,6 @@
 <section id="familia" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Quiénes somos</h2><div id="listaFamilia"></div></section>
 <section id="recuerdos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Fotos y recuerdos</h2><div class="fotos" id="listaFotos"></div></section>
 <section id="fechas" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Fechas especiales</h2><div id="listaFechas"></div></section>
-<section id="recetas" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Recetas de familia</h2><div id="listaRecetas"></div></section>
-<section id="tradiciones" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Tradiciones y anécdotas</h2><div id="listaTradiciones"></div></section>
 <section id="videos" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Videos</h2><div id="listaVideos"></div></section>
 <footer id="pie"></footer>
 
@@ -97,7 +93,7 @@ const TITULO_CONTADOR = "Juntos desde";
 const INICIO = [1998, 6, 20]; // año, mes, día (por ejemplo, la boda de tus papás)
 
 const MENSAJE = `Aquí vive lo que nos une:
-las risas de los domingos, las recetas de la abuela
+las risas de los domingos, las reuniones de Navidad
 y todos los días que todavía nos faltan por compartir.
 
 Gracias por ser mi familia.`;
@@ -126,24 +122,6 @@ const FECHAS = [
   { titulo: "Cumpleaños de Papá", tipo: "Cumpleaños", mes: 7, dia: 2 },
   { titulo: "Aniversario de los papás", tipo: "Aniversario", mes: 6, dia: 20 },
   { titulo: "Nochebuena", tipo: "Reunión", mes: 12, dia: 24 }
-];
-
-const RECETAS = [
-  {
-    nombre: "Arroz de la abuela", autor: "Abuelita",
-    ingredientes: ["1 taza de arroz", "2 tazas de caldo", "1 jitomate", "Ajo y cebolla"],
-    pasos: ["Dora el arroz en aceite.", "Agrega el jitomate licuado con ajo y cebolla.", "Añade el caldo y cocina tapado 20 minutos."]
-  },
-  {
-    nombre: "Postre de Navidad", autor: "Mamá",
-    ingredientes: ["Ingrediente 1", "Ingrediente 2"],
-    pasos: ["Paso 1.", "Paso 2."]
-  }
-];
-
-const TRADICIONES = [
-  { titulo: "Comida de domingo", texto: "Todos nos juntamos en casa de los abuelos." },
-  { titulo: "La anécdota del viaje", texto: "Cuando el coche se descompuso y terminamos cantando en la carretera." }
 ];
 
 // Cada línea lleva coma al final, menos la última.
@@ -243,23 +221,6 @@ FECHAS.map(f => ({ ...f, d: diasPara(f.mes, f.dia) }))
     if (f.d <= 30) b.className = "pronto";
   });
 
-RECETAS.forEach(r => {
-  const det = crear("details", "", $("listaRecetas"));
-  crear("summary", r.nombre + " · " + r.autor, det);
-  crear("p", "Ingredientes", det).style.fontWeight = "bold";
-  const ul = crear("ul", "", det);
-  r.ingredientes.forEach(i => crear("li", i, ul));
-  crear("p", "Preparación", det).style.fontWeight = "bold";
-  const ol = crear("ol", "", det);
-  r.pasos.forEach(p => crear("li", p, ol));
-});
-
-TRADICIONES.forEach(t => {
-  const det = crear("details", "", $("listaTradiciones"));
-  crear("summary", t.titulo, det);
-  crear("p", t.texto, det);
-});
-
 VIDEOS.forEach(v => {
   const f = crear("figure", "", $("listaVideos"));
   const vid = crear("video", "", f);
@@ -270,15 +231,27 @@ VIDEOS.forEach(v => {
   crear("figcaption", v.texto, f);
 });
 
-function mostrar(){
-  const id = location.hash.slice(1);
+function mostrar(id){
+  if (typeof id !== "string") id = location.hash.slice(1);
   const paginas = [...document.querySelectorAll(".pagina")];
   const actual = paginas.find(p => p.id === id);
   $("inicio").hidden = !!actual;
   paginas.forEach(p => p.hidden = p !== actual);
   window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", mostrar);
+
+// Navegación: se muestra la sección directamente al hacer clic (no depende
+// solo del hash), y el botón "atrás" del navegador también funciona.
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  e.preventDefault();
+  const id = a.getAttribute("href").slice(1);
+  try { history.pushState({ id }, "", id ? "#" + id : location.pathname + location.search); } catch {}
+  mostrar(id);
+});
+window.addEventListener("popstate", () => mostrar());
+window.addEventListener("hashchange", () => mostrar());
 mostrar();
 </script>
 </body>
