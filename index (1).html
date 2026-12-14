@@ -94,7 +94,7 @@ const INICIO = [1995, 3, 23]; // año, mes, día (por ejemplo, la boda de tus pa
 
 const MENSAJE = `Aquí vive lo que nos une:
 Las risas de los niños, las angustias compartidas, 
-pero sobre todo el amor que nos tenemos entre nostros.
+pero sobre todo el amor que nos tenemos entre nosotros.
 
 Gracias por ser mi familia.`;
 
@@ -137,7 +137,7 @@ const FECHAS = [
   { titulo: "Cumpleaños de Omar", tipo: "Cumpleaños", mes: 10, dia: 11 },
   { titulo: "Cumpleaños de Martin", tipo: "Cumpleaños", mes: 12, dia: 18 },
   { titulo: "Aniversario de los papás", tipo: "Aniversario", mes: 3, dia: 23 },
-  { titulo: "Aniversario de los Valncia Valdez", tipo: "Aniversario", mes: 11, dia: 11 },
+  { titulo: "Aniversario de los Valencia Valdez", tipo: "Aniversario", mes: 11, dia: 11 },
   { titulo: "Aniversario de los Chavez Valdez", tipo: "Aniversario", mes: 3, dia: 20 }
 ];
 
@@ -182,7 +182,10 @@ contar();
 setInterval(contar, 60000);
 
 if (CANCION){
-  $("spotify").src = "https://open.spotify.com/embed/track/" + encodeURIComponent(CANCION);
+  // Acepta el enlace completo de Spotify o solo el ID de la canción.
+  const m = CANCION.match(/track\/([A-Za-z0-9]+)/);
+  const idCancion = m ? m[1] : CANCION.trim();
+  $("spotify").src = "https://open.spotify.com/embed/track/" + encodeURIComponent(idCancion);
   $("musica").hidden = false;
 }
 
@@ -275,4 +278,3 @@ mostrar();
 </script>
 </body>
 </html>
-
