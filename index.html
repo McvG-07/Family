@@ -47,6 +47,8 @@
   .fecha span.pronto{background:var(--cafe);color:var(--fondo)}
   .fecha p{margin:0}
   iframe{border:0;border-radius:12px;width:100%;height:152px}
+  #enlaceSpotify{text-align:center;font-size:.9rem;margin:8px 0 0}
+  #enlaceSpotify a{color:var(--cafe)}
   footer{text-align:center;padding:56px 16px 32px;font-style:italic;color:var(--cafe)}
 </style>
 </head>
@@ -73,7 +75,7 @@
   <a href="#fechas">Fechas especiales</a>
   <a href="#videos">Videos</a>
 </nav>
-<section id="musica" hidden><h2>La canción de la familia</h2><iframe id="spotify" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
+<section id="musica" hidden><h2>La canción de la familia</h2><iframe id="spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe><p id="enlaceSpotify"><a id="abrirSpotify" target="_blank" rel="noopener">Abrir en Spotify</a></p></section>
 </div>
 
 <section id="familia" class="pagina" hidden><a class="volver" href="#">← Inicio</a><h2>Quiénes somos</h2><div id="listaFamilia"></div></section>
@@ -94,12 +96,12 @@ const INICIO = [1995, 3, 23]; // año, mes, día (por ejemplo, la boda de tus pa
 
 const MENSAJE = `Aquí vive lo que nos une:
 Las risas de los niños, las angustias compartidas, 
-pero sobre todo el amor que nos tenemos entre nostros.
+pero sobre todo el amor que nos tenemos entre nosotros.
 
 Gracias por ser mi familia.`;
 
 // Opcional: pega solo el ID de una canción de Spotify (lo que va después de /track/). Déjalo "" para ocultarlo.
-const CANCION = "2qPSa6HXjzwa9sLhNGpA1T?si=26b84c2f751a4649";
+const CANCION = "https://open.spotify.com/intl-es/track/2qPSa6HXjzwa9sLhNGpA1T?si=26b84c2f751a4649";
 
 // Integrantes. "foto" es opcional (ej. "mama.jpg"); si la dejas vacía se usa la inicial.
 const FAMILIA = [
@@ -109,7 +111,7 @@ const FAMILIA = [
    texto: "Siempre nos ayudaa resolver problemas", foto: "" },
   { nombre: "Leonardo Enrique", rol: "", texto: "", foto: "" },
   { nombre: "Alma del Milagro 'Almita'", rol: "La lider", texto: "", foto: "" },
-  { nombre: "Sergio Omar", rol: "", texto: ".", foto: "" },
+  { nombre: "Sergio Omar", rol: "", texto: "Una breve descripción.", foto: "" },
   { nombre: "Sarai Alejandra", rol: "La organizadora profesional", texto: "", foto: "" },
   { nombre: "Leonardo 'leito'", rol: "EL nieto mayor",
    texto: "Una experiencia nueva para todos, un simbolo de una nueva etapa, y de un nuevo tipo de amor en la familia", foto: "" },
@@ -137,7 +139,7 @@ const FECHAS = [
   { titulo: "Cumpleaños de Omar", tipo: "Cumpleaños", mes: 10, dia: 11 },
   { titulo: "Cumpleaños de Martin", tipo: "Cumpleaños", mes: 12, dia: 18 },
   { titulo: "Aniversario de los papás", tipo: "Aniversario", mes: 3, dia: 23 },
-  { titulo: "Aniversario de los Valncia Valdez", tipo: "Aniversario", mes: 11, dia: 11 },
+  { titulo: "Aniversario de los Valencia Valdez", tipo: "Aniversario", mes: 11, dia: 11 },
   { titulo: "Aniversario de los Chavez Valdez", tipo: "Aniversario", mes: 3, dia: 20 }
 ];
 
@@ -182,7 +184,11 @@ contar();
 setInterval(contar, 60000);
 
 if (CANCION){
-  $("spotify").src = "https://open.spotify.com/embed/track/" + encodeURIComponent(CANCION);
+  // Acepta el enlace completo de Spotify o solo el ID de la canción.
+  const m = CANCION.match(/track\/([A-Za-z0-9]+)/);
+  const idCancion = m ? m[1] : CANCION.trim();
+  $("spotify").src = "https://open.spotify.com/embed/track/" + encodeURIComponent(idCancion) + "?utm_source=generator";
+  $("abrirSpotify").href = "https://open.spotify.com/track/" + encodeURIComponent(idCancion);
   $("musica").hidden = false;
 }
 
