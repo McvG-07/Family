@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Nuestra Familia</title>
+    /* ===== TEMA DE NAVIDAD ===== */
+  #saludoNavidad{margin:14px 0 0;color:#8c2f2f;font-size:1.05rem}
+  #nieve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+  #nieve span{position:absolute;top:-8%;color:#fff;text-shadow:0 0 2px #9c8266,0 0 5px #9c8266;animation:caer linear infinite;will-change:transform}
+  @keyframes caer{to{transform:translateY(112vh) translateX(var(--vaiven,20px)) rotate(360deg)}}
+  body.navidad::before{content:"";position:fixed;top:0;left:0;right:0;height:8px;z-index:30;background:repeating-linear-gradient(45deg,#8c2f2f 0 10px,#fff 10px 20px)}
+  body.navidad h1{color:#8c2f2f}
+  body.navidad h2{color:#2f5d3a}
+  body.navidad .contador div{background:#2f5d3a}
+  body.navidad nav a{border-color:#b8923a}
+  body.navidad nav a:hover{background:#f3e3cf}
+  body.navidad .fecha span.pronto{background:#8c2f2f}
+  body.navidad .carta,body.navidad details,body.navidad .miembro,body.navidad .fecha,body.navidad figure{border-color:#cdb58a}
+  body.navidad footer{color:#2f5d3a}
+  @media (prefers-reduced-motion:reduce){#nieve{display:none}}
 <style>
   :root{--fondo:#f6efe4;--tinta:#3e2a1c;--cafe:#6b4a35;--carta:#ffffff;--borde:#d8c6ad;--beige:#eadfce}
   *{box-sizing:border-box}
@@ -53,10 +68,12 @@
 </style>
 </head>
 <body>
+<div id="nieve" aria-hidden="true"></div>
 <div id="inicio">
 <header>
   <h1 id="titulo"></h1>
   <p id="subtitulo"></p>
+  <p id="saludoNavidad" hidden></p>
 </header>
 <section id="tiempo">
   <h2 id="tituloContador"></h2>
@@ -87,6 +104,8 @@
 <script>
 /* ========= EDITA SOLO ESTA PARTE ========= */
 
+// Tema navideño: pon true para activarlo y false para quitarlo.
+const NAVIDAD = true;
 const TITULO = "Familia Valdez Gamez";
 const SUBTITULO = "Nuestro rincón para guardar lo que más queremos.";
 const PIE = "Hecho con cariño para la familia.";
@@ -255,7 +274,33 @@ VIDEOS.forEach(v => {
   vid.preload = "metadata";
   crear("figcaption", v.texto, f);
 });
-
+if (NAVIDAD){
+  document.body.classList.add("navidad");
+  const h = new Date();
+  const hoy = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+  const navidad = new Date(h.getFullYear(), 11, 25);
+  const dif = Math.round((navidad - hoy) / 864e5);
+  const saludo = $("saludoNavidad");
+  saludo.textContent = dif > 1 ? `🎄 Faltan ${dif} días para Navidad 🎄`
+                     : dif === 1 ? "🎄 Mañana es Navidad 🎄"
+                     : dif === 0 ? "🎄 ¡Feliz Navidad! 🎄"
+                     : "🎄 ¡Felices fiestas! 🎄";
+  saludo.hidden = false;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const nieve = $("nieve");
+    for (let i = 0; i < 28; i++){
+      const f = document.createElement("span");
+      f.textContent = "❄";
+      f.style.left = Math.random() * 100 + "%";
+      f.style.fontSize = (10 + Math.random() * 14) + "px";
+      f.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 10).toFixed(1) + "s";
+      f.style.animationDelay = (-Math.random() * 18).toFixed(1) + "s";
+      f.style.setProperty("--vaiven", (Math.random() * 60 - 30).toFixed(0) + "px");
+      nieve.appendChild(f);
+    }
+  }
+}
 function mostrar(id){
   if (typeof id !== "string") id = location.hash.slice(1);
   const paginas = [...document.querySelectorAll(".pagina")];
