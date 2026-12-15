@@ -5,21 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Nuestra Familia</title>
-    /* ===== TEMA DE NAVIDAD ===== */
-  #saludoNavidad{margin:14px 0 0;color:#8c2f2f;font-size:1.05rem}
-  #nieve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
-  #nieve span{position:absolute;top:-8%;color:#fff;text-shadow:0 0 2px #9c8266,0 0 5px #9c8266;animation:caer linear infinite;will-change:transform}
-  @keyframes caer{to{transform:translateY(112vh) translateX(var(--vaiven,20px)) rotate(360deg)}}
-  body.navidad::before{content:"";position:fixed;top:0;left:0;right:0;height:8px;z-index:30;background:repeating-linear-gradient(45deg,#8c2f2f 0 10px,#fff 10px 20px)}
-  body.navidad h1{color:#8c2f2f}
-  body.navidad h2{color:#2f5d3a}
-  body.navidad .contador div{background:#2f5d3a}
-  body.navidad nav a{border-color:#b8923a}
-  body.navidad nav a:hover{background:#f3e3cf}
-  body.navidad .fecha span.pronto{background:#8c2f2f}
-  body.navidad .carta,body.navidad details,body.navidad .miembro,body.navidad .fecha,body.navidad figure{border-color:#cdb58a}
-  body.navidad footer{color:#2f5d3a}
-  @media (prefers-reduced-motion:reduce){#nieve{display:none}}
 <style>
   :root{--fondo:#f6efe4;--tinta:#3e2a1c;--cafe:#6b4a35;--carta:#ffffff;--borde:#d8c6ad;--beige:#eadfce}
   *{box-sizing:border-box}
@@ -65,6 +50,21 @@
   #enlaceSpotify{text-align:center;font-size:.9rem;margin:8px 0 0}
   #enlaceSpotify a{color:var(--cafe)}
   footer{text-align:center;padding:56px 16px 32px;font-style:italic;color:var(--cafe)}
+     /* ===== TEMA DE NAVIDAD ===== */
+  #saludoNavidad{margin:14px 0 0;color:#8c2f2f;font-size:1.05rem}
+  #nieve{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+  #nieve span{position:absolute;top:-8%;color:#fff;text-shadow:0 0 2px #9c8266,0 0 5px #9c8266;animation:caer linear infinite;will-change:transform}
+  @keyframes caer{to{transform:translateY(112vh) translateX(var(--vaiven,20px)) rotate(360deg)}}
+  body.navidad::before{content:"";position:fixed;top:0;left:0;right:0;height:8px;z-index:30;background:repeating-linear-gradient(45deg,#8c2f2f 0 10px,#fff 10px 20px)}
+  body.navidad h1{color:#8c2f2f}
+  body.navidad h2{color:#2f5d3a}
+  body.navidad .contador div{background:#2f5d3a}
+  body.navidad nav a{border-color:#b8923a}
+  body.navidad nav a:hover{background:#f3e3cf}
+  body.navidad .fecha span.pronto{background:#8c2f2f}
+  body.navidad .carta,body.navidad details,body.navidad .miembro,body.navidad .fecha,body.navidad figure{border-color:#cdb58a}
+  body.navidad footer{color:#2f5d3a}
+  @media (prefers-reduced-motion:reduce){#nieve{display:none}}
 </style>
 </head>
 <body>
